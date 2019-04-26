@@ -39,6 +39,7 @@ O problema pode ser visto no código acima, disponível em [arduino/wiring.c](ht
 ***
 
 O código em questão pode ser simplificado para o seguinte código:
+
 	ISR(MILLISTIMER_OVF_vect)
 	{
 		unsigned long m = millis_timer_millis;
