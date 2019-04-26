@@ -1,3 +1,5 @@
+O problema pode ser visto no código abaixo, disponível em [arduino/wiring.c](https://github.com/arduino/ArduinoCore-avr/blob/master/cores/arduino/wiring.c)
+
 	// the prescaler is set so that the millis timer ticks every MillisTimer_Prescale_Value (64) clock cycles, and the
 	// the overflow handler is called every 256 ticks.
 	#define MICROSECONDS_PER_MILLIS_OVERFLOW (clockCyclesToMicroseconds(MillisTimer_Prescale_Value * 256))
@@ -34,9 +36,7 @@
 		millis_timer_overflow_count++;
 	}
 
-O problema pode ser visto no código acima, disponível em [arduino/wiring.c](https://github.com/arduino/ArduinoCore-avr/blob/master/cores/arduino/wiring.c)
 
-***
 
 O código em questão pode ser simplificado para o seguinte código:
 
