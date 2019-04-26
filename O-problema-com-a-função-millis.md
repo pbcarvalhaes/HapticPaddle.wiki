@@ -1,10 +1,12 @@
 
 > // the whole number of milliseconds per millis timer overflow
+
 > #define MILLIS_INC (MICROSECONDS_PER_MILLIS_OVERFLOW / 1000)
 
 > // the fractional number of milliseconds per millis timer overflow. we shift right
 > // by three to fit these numbers into a byte. (for the clock speeds we care
 > // about - 8 and 16 MHz - this doesn't lose precision.)
+
 > #define FRACT_INC ((MICROSECONDS_PER_MILLIS_OVERFLOW % 1000) >> 3)
 > #define FRACT_MAX (1000 >> 3)
 > f += FRACT_INC;
