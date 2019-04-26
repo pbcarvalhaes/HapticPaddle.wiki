@@ -1,4 +1,3 @@
-`
 	// the whole number of milliseconds per millis timer overflow
 
 	#define MILLIS_INC (MICROSECONDS_PER_MILLIS_OVERFLOW / 1000)
@@ -24,6 +23,8 @@
 	millis_timer_fract = f;
 	millis_timer_millis = m;
 	millis_timer_overflow_count++;
-`
 
-O problema pode ser visto no código disponível em [arduino/wiring.c](https://github.com/arduino/ArduinoCore-avr/blob/master/cores/arduino/wiring.c)
+O problema pode ser visto no código acima, disponível em [arduino/wiring.c](https://github.com/arduino/ArduinoCore-avr/blob/master/cores/arduino/wiring.c)
+
+
+***
