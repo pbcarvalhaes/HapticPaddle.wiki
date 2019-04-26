@@ -8,23 +8,31 @@
 
 	#define FRACT_INC ((MICROSECONDS_PER_MILLIS_OVERFLOW % 1000) >> 3)
 	#define FRACT_MAX (1000 >> 3)
-	f += FRACT_INC;
-
-	if (f >= FRACT_MAX) 
+	ISR(MILLISTIMER_OVF_vect)
 	{
-		f -= FRACT_MAX;
-		m = m + MILLIS_INC + 1;
-	}
-	else
-	{
-		m += MILLIS_INC;
-	}
+		// copy these to local variables so they can be stored in registers
+		// (volatile variables must be read from memory on every access)
+		unsigned long m = millis_timer_millis;
+		unsigned char f = millis_timer_fract;
+		f += FRACT_INC;
 
-	millis_timer_fract = f;
-	millis_timer_millis = m;
-	millis_timer_overflow_count++;
+		if (f >= FRACT_MAX) 
+		{
+			f -= FRACT_MAX;
+			m = m + MILLIS_INC + 1;
+		}
+		else
+		{
+			m += MILLIS_INC;
+		}
+
+		millis_timer_fract = f;
+		millis_timer_millis = m;
+		millis_timer_overflow_count++;
+	}
 
 O problema pode ser visto no código acima, disponível em [arduino/wiring.c](https://github.com/arduino/ArduinoCore-avr/blob/master/cores/arduino/wiring.c)
 
-
 ***
+
+O código em questão pode ser simplificado para 
